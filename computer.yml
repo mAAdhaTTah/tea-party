@@ -27,6 +27,27 @@
       no_log: true
       tags: [homebrew, shell]
 
+    # Check the password up front. Otherwise a typo surfaces deep in a role
+    # as "Duplicate become password prompt encountered".
+    - name: Check the sudo password
+      command: sudo -k -S -p '' -v
+      args:
+        stdin: "{{ ansible_become_password }}"
+      register: become_check
+      changed_when: false
+      failed_when: false
+      no_log: true
+      when: ansible_become_password is defined
+      tags: [homebrew, shell]
+
+    - name: Stop if the sudo password is wrong
+      fail:
+        msg: The sudo password is incorrect. Run the command again.
+      when:
+        - ansible_become_password is defined
+        - become_check.rc != 0
+      tags: [homebrew, shell]
+
   roles:
     - { role: command_line_tools, tags: [clt] }
     - { role: geerlingguy.mac.homebrew, tags: [homebrew] }
