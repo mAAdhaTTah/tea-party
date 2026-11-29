@@ -19,6 +19,13 @@ codex_mcp_servers: []
 # browser, so stop it once the entry is written instead of waiting it out.
 codex_mcp_add_timeout: "{{ 30 if lookup('env', 'CI') == 'true' else 0 }}"
 
+# The gt skill follows the gt version pinned in mise_tools
+gt_skill_version: "{{ (mise_tools | selectattr('name', 'equalto', 'http:gt') | first).version }}"
+gt_skill_root: "{{ ansible_facts.env.HOME }}/.local/share/gitea-cli/{{ gt_skill_version }}"
+gt_skill_dirs:
+  - "{{ ansible_facts.env.HOME }}/.claude/skills"
+  - "{{ codex_home }}/skills"
+
 cognee_env_path: "{{ ansible_facts.env.HOME }}/.cognee/.env"
 cognee_base_url: https://cognee.8p.jamesdigioia.com
 cognee_dataset: claudev
