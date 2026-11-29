@@ -11,3 +11,8 @@
 - name: Configure Codex
   import_tasks: codex.yml
   tags: [codex]
+
+# Upstream's skill for the gt CLI. The maadclankker plugins don't install it.
+- name: Install the gt agent skill
+  import_tasks: gt-skill.yml
+  tags: [gt, claude, codex]
