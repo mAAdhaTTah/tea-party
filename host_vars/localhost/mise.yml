@@ -37,7 +37,7 @@ mise_tools:
   # gt, the Gitea CLI that replaced tea. Homebrew's gitea-cli lags behind
   # (1.2.0 when gt 2.0.0 shipped), so mise downloads the release binary.
   # renovate: datasource=gitea-releases depName=gitea/cli
-  - { name: "http:gt", version: "2.0.0", bin: gt, platforms: "{{ mise_gt_platforms }}", comment: Gitea CLI }
+  - { name: "http:gt", version: "2.1.0", bin: gt, platforms: "{{ mise_gt_platforms }}", comment: Gitea CLI }
 
 # mise fills in {{ version }}, so Ansible must leave it alone (!unsafe).
 mise_gt_platforms:
