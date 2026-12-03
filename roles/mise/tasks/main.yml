@@ -52,11 +52,16 @@
         eval "$(mise activate bash --shims)"
       fi
 
+# Retried because a single failed fetch (e.g. Sigstore's TUF root for
+# attestation checks) fails every tool that depends on it.
 - name: Install mise tools
   command: "{{ homebrew_prefix }}/bin/mise install"
   args:
     chdir: "{{ ansible_facts.env.HOME }}"
   register: mise_install
+  until: mise_install.rc == 0
+  retries: 2
+  delay: 10
   changed_when: "'installed 0 tools' not in (mise_install.stdout + mise_install.stderr)"
 
 # gh treats a linked dir as a local extension and runs gh-stack inside it.
