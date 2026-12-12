@@ -1,36 +1,15 @@
 ---
 bash_it_theme: oh-my-posh
 posh_theme: $HOME/.config/oh-my-posh/config.omp.json
+# These lists are authoritative: the shell role disables any other enabled
+# bash-it plugin, alias or completion
 bash_it_aliases:
-  - ansible
-  - curl
   - git
-  - homebrew-cask
   - homebrew
-  - npm
-  - osx
-  - yarn
+# `system` loads Homebrew's bash-completion@2, which brings in the completions
+# Homebrew formulae ship (git, brew, ssh, gh, mise, op, docker, ...)
 bash_it_completions:
-  - aliases
-  - bash-it
-  - brew
-  - defaults
-  - dirs
-  - git
-  - makefile
-  - npm
-  - ssh
   - system
 bash_it_plugins:
-  - base
-  - browser
-  - dirs
-  - explain
-  - extract
-  - gif
-  - git
-  - history
   - history-search
   - jump
-  - osx
-  - ssh

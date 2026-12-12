@@ -6,7 +6,7 @@ homebrew_taps:
   - jandedobbeleer/oh-my-posh
   - moghtech/komodo
 homebrew_installed_packages:
-  - bash-completion
+  - bash-completion@2
   - cloudflared
   - coreutils
   - curl
@@ -62,6 +62,9 @@ homebrew_cask_apps:
   - zoom
 
 homebrew_uninstalled_packages:
+  # bash-it's system completion only loads bash-completion@2 on bash 5, and
+  # the two conflict
+  - bash-completion
   # Now installed by mise as npm:neonctl
   - neonctl
   # Archived; replaced by gt, which mise installs as http:gt
