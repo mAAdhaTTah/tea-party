@@ -124,6 +124,32 @@
     - { to_enable: alias, list: "{{ bash_it_aliases }}" }
   tags: [skip_ansible_lint]
 
+# The lists in host_vars are authoritative, so disable anything else that's
+# enabled. Removing the symlink is what `bash-it disable` does. Only symlinks
+# are matched: other roles drop regular files here (e.g. mise's rustup
+# completion).
+- name: Find enabled bash-it components
+  find:
+    paths: "{{ bash_it_install_path }}/enabled"
+    file_type: link
+    patterns: "*.bash"
+  register: bash_it_enabled
+
+- name: Disable bash-it components that aren't configured
+  file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ bash_it_enabled.files }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
+  vars:
+    component: "{{ item.path | basename | regex_replace('^[0-9]{3}-+', '') }}"
+    configured: >-
+      {{ (bash_it_plugins | map('regex_replace', '$', '.plugin.bash'))
+         + (bash_it_aliases | map('regex_replace', '$', '.aliases.bash'))
+         + (bash_it_completions | map('regex_replace', '$', '.completion.bash')) }}
+  when: component not in configured
+
 # Upstream removals leave dangling symlinks behind, and `bash-it migrate`
 # only handles the legacy per-type enabled directories, so prune them here
 # (after enabling, which creates the enabled directory on a fresh install)
