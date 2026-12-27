@@ -2,6 +2,7 @@
 mise_config_path: "{{ ansible_facts.env.HOME }}/.config/mise/config.toml"
 mise_tools: []
 mise_idiomatic_version_file_tools: []
+rustup_bin: "{{ ansible_facts.env.HOME }}/.cargo/bin/rustup"
 rustup_completions: "{{ bash_it_install_path }}/enabled/450--rustup.completion.bash"
 xdg_data_home: "{{ ansible_facts.env.XDG_DATA_HOME | default(ansible_facts.env.HOME ~ '/.local/share', true) }}"
 mise_installs_path: "{{ ansible_facts.env.MISE_DATA_DIR | default(xdg_data_home ~ '/mise', true) }}/installs"

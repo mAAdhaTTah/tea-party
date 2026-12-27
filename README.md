@@ -70,6 +70,21 @@ these steps by hand:
 Codex has no commit-trailer setting, so the seeded config asks for the
 mAAdclanKKer `Co-Authored-By` trailer in `developer_instructions` instead.
 
+## Language servers
+
+The `mise` role installs what Claude Code's `rust-analyzer-lsp` and
+`typescript-lsp` plugins run: rust-analyzer as a component of mise's Rust, and
+`typescript-language-server` with TypeScript 6 linked into its install (7.x
+ships no `tsserver.js`).
+
+T3 Code starts Claude Code with mise's `PATH` but not its `RUSTUP_TOOLCHAIN`,
+so the `~/.cargo/bin/rust-analyzer` proxy uses rustup's default toolchain. The
+role keeps `stable` installed with the default profile plus rust-analyzer,
+updates it on each run, and makes it the default if none is set. Stable
+usually runs ahead of the Rust pinned in `host_vars/localhost/mise.yml`, so
+Claude Code's LSP and the terminal can use different rustc versions until
+mise's Rust is bumped.
+
 ## Prior Art
 
 - [Kitchenplan](https://github.com/kitchenplan/kitchenplan)
