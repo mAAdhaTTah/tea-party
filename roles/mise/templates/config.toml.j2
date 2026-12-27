@@ -1,7 +1,11 @@
-{# Renders a value as TOML: mappings become inline tables, the rest JSON. #}
+{# Renders a value as TOML: mappings become inline tables, strings with double
+   quotes become literal strings (no escapes, e.g. shell commands), the rest
+   JSON. #}
 {% macro toml(value) -%}
 {% if value is mapping -%}
 { {% for key, item in value.items() %}{{ key if key is match('^[A-Za-z0-9_-]+$') else key | to_json }} = {{ toml(item) }}{{ ", " if not loop.last }}{% endfor %} }
+{%- elif value is string and '"' in value and "'" not in value and '\n' not in value -%}
+'{{ value }}'
 {%- else -%}
 {{ value | to_json }}
 {%- endif %}
@@ -9,7 +13,9 @@
 [tools]
 {% for tool in mise_tools %}
 {% if tool.comment is defined %}
-# {{ tool.comment }}
+{% for line in tool.comment.splitlines() %}
+# {{ line }}
+{% endfor %}
 {% endif %}
 {% set tool_key = ('"' + tool.name + '"') if ':' in tool.name else tool.name %}
 {# Keys other than name, version and comment are mise tool options. #}
