@@ -49,6 +49,12 @@
       "separateMinorPatch": true
     },
     {
+      "description": "TypeScript 7 is the native port and ships no tsserver.js, which typescript-language-server needs",
+      "matchFileNames": ["host_vars/localhost/mise.yml"],
+      "matchDepNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
       "description": "GitHub Actions bumps are low risk, so one PR (and one CI run) covers them all",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],

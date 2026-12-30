@@ -8,8 +8,9 @@ mise_tools:
   - { name: python, version: "3.15.3" }
   # renovate: datasource=ruby-version depName=ruby-version
   - { name: ruby, version: "3.4.13" }
+  # rust-analyzer backs Claude Code's rust-analyzer-lsp plugin.
   # renovate: datasource=github-tags depName=rust-lang/rust
-  - { name: rust, version: "1.100.1" }
+  - { name: rust, version: "1.100.1", components: rust-analyzer }
   # renovate: datasource=github-releases depName=oven-sh/bun extractVersion=^bun-v(?<version>.+)$
   - { name: bun, version: "1.4.5" }
   # renovate: datasource=npm depName=pnpm
@@ -20,6 +21,11 @@ mise_tools:
   - { name: cargo-binstall, version: "1.26.0" }
   # renovate: datasource=npm depName=neonctl
   - { name: "npm:neonctl", version: "9.22.2", comment: "global ecosystem tools (previously npm -g / cargo install / Homebrew)" }
+  # renovate.json holds typescript below 7 (see the comment it renders).
+  # renovate: datasource=npm depName=typescript
+  - { name: "npm:typescript", version: "6.0.3", comment: "{{ mise_language_servers_comment }}" }
+  # renovate: datasource=npm depName=typescript-language-server
+  - { name: "npm:typescript-language-server", version: "6.1.0", depends: ["npm:typescript"], postinstall: "{{ mise_typescript_lsp_postinstall }}" }
   # renovate: datasource=npm depName=vercel
   - { name: "npm:vercel", version: "69.5.1", trust_policy_excludes: "{{ mise_vercel_trust_policy_excludes }}" }
   # renovate: datasource=crate depName=cargo-insta
@@ -38,6 +44,17 @@ mise_tools:
   # (1.2.0 when gt 2.0.0 shipped), so mise downloads the release binary.
   # renovate: datasource=gitea-releases depName=gitea/cli
   - { name: "http:gt", version: "2.3.0", bin: gt, platforms: "{{ mise_gt_platforms }}", comment: Gitea CLI }
+
+mise_language_servers_comment: |-
+  language servers for Claude Code's LSP plugins
+  TypeScript 6: 7.x is the native port and ships no tsserver.js. The LSP
+  falls back to require("typescript") from its own install, so link it in.
+
+# Runs after mise installs typescript-language-server (MISE_TOOL_INSTALL_PATH
+# is its install dir). The link survives a reinstall because mise reruns it.
+mise_typescript_lsp_postinstall: >-
+  ln -sfn "$(mise where npm:typescript)/node_modules/typescript"
+  "$MISE_TOOL_INSTALL_PATH/node_modules/typescript"
 
 # mise fills in {{ version }}, so Ansible must leave it alone (!unsafe).
 mise_gt_platforms:

@@ -59,6 +59,38 @@
   register: mise_install
   changed_when: "'installed 0 tools' not in (mise_install.stdout + mise_install.stderr)"
 
+# Programs started without mise's env (e.g. Claude Code's LSP plugins under T3
+# Code) get no RUSTUP_TOOLCHAIN, so rustup's proxies fall back to its default
+# toolchain. mise bootstraps rustup with no default, and a rustc-only stable
+# leaves the rust-analyzer proxy without cargo. So keep stable complete: the
+# default profile plus rust-analyzer. Listing the components also adds any that
+# an existing stable lacks, which --profile alone doesn't. This also updates
+# stable, which `mise upgrade` doesn't.
+- name: Install rustup's stable toolchain with rust-analyzer
+  command: >-
+    {{ rustup_bin }} toolchain install stable --profile default --no-self-update
+    --component cargo,clippy,rust-docs,rustfmt,rust-std,rust-analyzer
+  args:
+    chdir: "{{ ansible_facts.env.HOME }}"
+  register: rustup_stable
+  changed_when: "' unchanged - ' not in (rustup_stable.stdout + rustup_stable.stderr)"
+
+- name: Check rustup's default toolchain
+  command: "{{ rustup_bin }} default"
+  args:
+    chdir: "{{ ansible_facts.env.HOME }}"
+  register: rustup_default
+  changed_when: false
+  failed_when: false
+
+# Only when there is none, so a default picked by hand stays.
+- name: Make stable rustup's default toolchain
+  command: "{{ rustup_bin }} default stable"
+  args:
+    chdir: "{{ ansible_facts.env.HOME }}"
+  when: rustup_default.rc != 0
+  changed_when: true
+
 # gh treats a linked dir as a local extension and runs gh-stack inside it.
 # `latest` follows the version mise installs.
 - name: Create gh extensions directory
@@ -75,6 +107,6 @@
     force: true
 
 - name: Create rust bash completions
-  shell: "{{ ansible_facts.env.HOME }}/.cargo/bin/rustup completions bash > {{ rustup_completions }}"
+  shell: "{{ rustup_bin }} completions bash > {{ rustup_completions }}"
   args:
     creates: "{{ rustup_completions }}"
