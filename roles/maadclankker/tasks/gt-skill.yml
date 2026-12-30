@@ -3,7 +3,9 @@
 # of the tag matching the gt that mise installs, so the skill describes the same
 # commands and flags, and link it into each agent's user skills directory. A
 # source archive instead of a git checkout: the git module can't re-run on a
-# shallow tag checkout (detached HEAD with no remote HEAD).
+# shallow tag checkout (detached HEAD with no remote HEAD). The API's archive
+# route: gitea.com answers anonymous downloads from the web /archive/ route with
+# 403.
 - name: Create the gt skill directory
   file:
     path: "{{ gt_skill_root }}"
@@ -12,7 +14,7 @@
 
 - name: Unpack the gt agent skill
   unarchive:
-    src: "https://gitea.com/gitea/cli/archive/v{{ gt_skill_version }}.tar.gz"
+    src: "https://gitea.com/api/v1/repos/gitea/cli/archive/v{{ gt_skill_version }}.tar.gz"
     dest: "{{ gt_skill_root }}"
     remote_src: true
     creates: "{{ gt_skill_root }}/cli/skills/gt/SKILL.md"
