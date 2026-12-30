@@ -26,7 +26,6 @@ homebrew_installed_packages:
   - poppler
   - ripgrep
   - rsync
-  - trash
   - wget
 homebrew_cask_apps:
   - 1password
@@ -69,3 +68,6 @@ homebrew_uninstalled_packages:
   - neonctl
   # Archived; replaced by gt, which mise installs as http:gt
   - tea
+  # macOS ships its own /usr/bin/trash. bash-completion runs this one with
+  # --print-completion and evals the usage text it prints to stdout
+  - trash
