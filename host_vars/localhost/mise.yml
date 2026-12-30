@@ -20,7 +20,7 @@ mise_tools:
   # renovate: datasource=crate depName=cargo-binstall
   - { name: cargo-binstall, version: "1.26.0" }
   # renovate: datasource=npm depName=neonctl
-  - { name: "npm:neonctl", version: "9.22.2", comment: "global ecosystem tools (previously npm -g / cargo install / Homebrew)" }
+  - { name: "npm:neonctl", version: "9.26.0", comment: "global ecosystem tools (previously npm -g / cargo install / Homebrew)" }
   # renovate.json holds typescript below 7 (see the comment it renders).
   # renovate: datasource=npm depName=typescript
   - { name: "npm:typescript", version: "6.0.3", comment: "{{ mise_language_servers_comment }}" }
