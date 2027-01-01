@@ -197,3 +197,5 @@ vscode_settings:
     - "**/.forgejo/workflows/*.yml"
     - "**/.forgejo/workflows/*.yaml"
   claudeCode.hideOnboarding: true
+  remote.SSH.serverPickPortsFromRange:
+    four-of-four: "41000-41009"
